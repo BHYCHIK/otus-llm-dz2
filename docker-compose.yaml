@@ -16,3 +16,27 @@ services:
       --max-model-len 2048
       --max-num-batched-tokens 4096
       --download-dir /models
+  mlflow_db:
+    image: postgres:latest
+    restart: always
+    environment:
+      - POSTGRES_USER=${MLFLOW_POSTGRES_USER}
+      - POSTGRES_PASSWORD=${MLFLOW_POSTGRES_PASSWORD}
+      - POSTGRES_DB=mlflow
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./db_data:/var/lib/postgresql
+
+  mlflow_minio:
+    image: minio/minio:latest
+    restart: always
+    command: server /data --console-address :9001
+    environment:
+      - MINIO_ROOT_USER=${MLFLOW_MINIO_USER}
+      - MINIO_ROOT_PASSWORD=${MLFLOW_MINIO_PASSWORD}
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - ./minio_data:/data
