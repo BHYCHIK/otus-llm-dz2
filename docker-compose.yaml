@@ -78,8 +78,8 @@ services:
     command: >
       /bin/sh -c "
       pip install boto3 psycopg2-binary &&
-      sleep 10 && env &&
-      mlflow server --host 0.0.0.0 --port 5001 --backend-store-uri postgresql://${MLFLOW_POSTGRES_USER}:${MLFLOW_POSTGRES_PASSWORD}@mlflow_db:5432/mlflow --default-artifact-root s3://mlflow-artifacts --artifacts-destination s3://mlflow-artifacts --workers 2"
+      mlflow server --help && env &&
+      mlflow server --host 0.0.0.0 --port 5001 --backend-store-uri postgresql://${MLFLOW_POSTGRES_USER}:${MLFLOW_POSTGRES_PASSWORD}@mlflow_db:5432/mlflow --serve-artifacts --default-artifact-root s3://mlflow/ --workers 2"
     volumes:
       # Для сохранения моделей и конфигов локально
       - ./mlflow_data:/mlflow
