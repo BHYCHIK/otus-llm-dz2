@@ -1,7 +1,7 @@
 
 services:
   vllm:
-    image: kebe/vllm-openai:v0.10.0-macos
+    image: bhychik-vllm-macos
     container_name: vllm-cpu
     restart: unless-stopped
     ports:
@@ -13,8 +13,8 @@ services:
       --model "Qwen/Qwen2-0.5B-Instruct"
       --host 0.0.0.0
       --port 8000
-      --max-model-len 10000
-      --max-num-batched-tokens 10000
+      --max-model-len 15000
+      --max-num-batched-tokens 15000
       --download-dir /models
   mlflow_db:
     image: postgres:latest
