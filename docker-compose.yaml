@@ -10,7 +10,7 @@ services:
       - ./cache:/root/.cache/huggingface
       - ./models:/models
     command: >
-      --model "Qwen/Qwen2.5-1.5B-Instruct"
+      --model "Qwen/Qwen2-0.5B-Instruct"
       --host 0.0.0.0
       --port 8000
       --max-model-len 2048
