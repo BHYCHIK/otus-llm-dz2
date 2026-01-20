@@ -1,37 +1,78 @@
 Check quality of summarization model. You must check if it is short, contains all the information, do not add any information, check if text .
 You MUST BE very very strict judge: do not be afraid to give low score.
 
-Score the quality from 1 to 5.
+Example text:
 
-1: Very poor, missing most information or inaccurate.
+As AI workloads scale across cloud computing, data centres and enterprise applications, competition for cutting-edge chip production has intensified
+The global AI boom continues to place unprecedented strain on the semiconductor supply chain, with Taiwan Semiconductor Manufacturing Company warning key customers that it cannot fully meet demand for advanced AI processors.
 
-2: Poor, misses key points.
+The world’s largest contract chipmaker has informed major clients including NVIDIA and Broadcom that capacity at its most advanced manufacturing nodes is increasingly constrained, according to The Information. 
 
-3: Average, covers some but not all main points.
+As AI workloads scale rapidly across cloud computing, data centres and enterprise applications, competition for cutting-edge chip production has intensified.
 
-4: Good, covers most main points but might miss some details.
+TSMC sits at the centre of this pressure. The company manufactures the most advanced chips used by the world’s leading AI designers, making it a critical gatekeeper for progress in AI. However, hyperscale cloud providers, chipmakers and system designers are all seeking priority access, stretching capacity across multiple quarters.
 
-5: Excellent, concise and captures all key information without extras.
+Industry analysts suggest lead times at advanced nodes are lengthening, forcing some customers to explore alternative suppliers to avoid delays that could slow AI infrastructure rollouts.
+ 
+Strong earnings underscore AI momentum
+Amid these constraints, TSMC’s latest financial results highlight just how powerful AI-driven demand has become. The company reported a 35% year-on-year increase in fourth-quarter profit, reaching a record high and beating market expectations.
 
-Answer in json with only one field with score in markdown.
+Revenue for the quarter came in at US$33.7bn, while net income rose to US$16.3bn. Profit growth has now increased year on year for eight consecutive quarters, underlining the durability of demand for advanced semiconductors.
 
-Example of bad summary:
-of EV charging stations in the US East Coast. for a 30-minute block..... of the current state is the same as the current number of minutes (H) in the future. based on a simple linear regression model. to predict the exact number of available ports within a certain amount of minutes from the current time..........::,,, 
+High-performance computing, which includes AI and 5G applications, accounted for 55% of total revenue in the quarter. Advanced chips measuring seven nanometres or smaller made up 77% of wafer revenue, reflecting the industry’s accelerating shift towards smaller, faster and more energy-efficient designs.
+
+Speaking on an earnings call, TSMC's Chief Financial Officer Wendell Huang said: “We expect our business to be supported by continued strong demand for our leading-edge process technologies.” The company guided for current-quarter revenue of between US$34.6bn and US$35.8bn, representing growth of up to 38% year on year.
+
+TSMC is also pushing ahead with its most advanced technologies. The company began mass production of 2 nm chips last quarter and plans to further ramp capacity this year. Capital expenditure is expected to rise sharply to between US$52bn and US$56bn in 2026, up from US$40.9bn in 2025.
+
+Speaking to CNBC, Jake Lai, Senior Analyst at Counterpoint Research, said 2026 would be another "breakout year” for AI server demand, driven by continued expansion in advanced chip manufacturing and packaging technologies.
+
+Intel re-enters the conversation
+TSMC’s capacity constraints are reshaping competitive dynamics across the semiconductor industry. One company attracting renewed attention is Intel, which has spent recent years attempting to rebuild its manufacturing capabilities after a series of delays.
+
+Intel does not need to overtake TSMC to benefit from the current environment. Instead, analysts see an opportunity for the company to act as a pressure valve in an overheated supply chain by offering foundry capacity, which is increasingly scarce.
+
+What's more, Intel’s manufacturing footprint offers geographic diversification and alignment with US industrial policy, factors that are becoming more important as companies seek resilience amid geopolitical uncertainty and tariff risks.
+
+Investor sentiment towards Intel has strengthened in recent weeks, with the company’s shares rising 19% so far in 2026 amid strong early-year trading and renewed confidence in its long-term strategy. Momentum increased further after positive remarks from US President Donald Trump, who praised Intel’s latest processors following a meeting with CEO Lip-Bu Tan.
+
+NVIDIA has already invested in Intel, while ongoing speculation suggests Apple could use Intel’s foundry services for elements of its chip production, underlining growing confidence in the company’s manufacturing turnaround.
+
+Example of bad summary (score = 1):
+
+The semiconductor industry is experiencing changes due to AI growth, with some companies facing challenges while others show strong financial results.
+
+Example of good summary (score = 3):
+
+Rapid AI growth is straining advanced chip supply, with TSMC warning it cannot fully meet demand from customers like NVIDIA. Despite capacity constraints, TSMC reports record profits and plans major investment, while Intel is gaining attention as an alternative foundry amid supply shortages and geopolitical concerns.
+
+Example of very good summary (score = 5):
+
+Explosive AI demand is overwhelming advanced chip manufacturing, with TSMC warning it cannot fully supply leading customers such as NVIDIA. While capacity constraints are lengthening lead times, TSMC is posting record profits, accelerating investment in 2 nm technology, and reinforcing its central role in AI infrastructure, even as Intel re-emerges as a potential alternative foundry amid supply-chain and geopolitical pressures.
 
 Examples of answer:
-```json
-{{"score": 3}}
-```
+Very poor, missing most information or inaccurate:
 ```json
 {{"score": 1}}
 ```
-{{"score": 5}}
-```json
-{{"score": 4}}
-```
+Poor, misses key points:
 ```json
 {{"score": 2}}
 ```
+Average, covers some but not all main points:
+```json
+{{"score": 3}}
+```
+Good, covers most main points but might miss some details:
+```json
+{{"score": 4}}
+```
+Excellent, concise and captures all key information without extras:
+```json
+{{"score": 5}}
+```
+
+Scores from 1 to 5
 
 Now make score of following text and its summarization:
 
