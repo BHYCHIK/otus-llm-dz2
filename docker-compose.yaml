@@ -35,54 +35,28 @@ services:
       timeout: 5s
       retries: 5
 
-  mlflow_minio:
-    image: minio/minio:latest
-    restart: always
-    command: server /data --console-address :9001
-    environment:
-      - MINIO_ROOT_USER=${MLFLOW_MINIO_USER}
-      - MINIO_ROOT_PASSWORD=${MLFLOW_MINIO_PASSWORD}
-    ports:
-      - "9000:9000"
-      - "9001:9001"
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
-      interval: 30s
-      timeout: 20s
-      retries: 3
-    volumes:
-      - ./minio_data:/data
-    networks:
-      - mlflow-network
-
   mlflow:
     image: ghcr.io/mlflow/mlflow:v3.8.1
     depends_on:
       - mlflow_db
-      - mlflow_minio
     restart: unless-stopped
     environment:
       - MLFLOW_SERVER_HOST=0.0.0.0
       - MLFLOW_SERVER_PORT=5001
       - MLFLOW_SERVER_WORKERS=2
-      - AWS_ACCESS_KEY_ID=${MLFLOW_MINIO_USER}
-      - AWS_SECRET_ACCESS_KEY=${MLFLOW_MINIO_PASSWORD}
-      - MLFLOW_S3_ENDPOINT_URL=http://mlflow_minio:9000/
-      - MLFLOW_S3_IGNORE_TLS=true
-      - AWS_REGION=us-east-1
-      - AWS_DEFAULT_REGION=us-east-1
+      - MLFLOW_TRACKING_URI=http://127.0.0.1:5001
       - MLFLOW_LOGGING_LEVEL=DEBUG
-      - DATABRICKS_INSECURE=true
     ports:
       - "5001:5001"
     command: >
       /bin/sh -c "
       pip install boto3 psycopg2-binary &&
       mlflow server --help && env &&
-      mlflow server --host 0.0.0.0 --port 5001 --backend-store-uri postgresql://${MLFLOW_POSTGRES_USER}:${MLFLOW_POSTGRES_PASSWORD}@mlflow_db:5432/mlflow --serve-artifacts --default-artifact-root s3://mlflow/ --workers 2"
+      mlflow server --serve-artifacts --artifacts-destination /mlflow/mlartifacts --default-artifact-root mlflow-artifacts:/ --host 0.0.0.0 --port 5001 --backend-store-uri postgresql://${MLFLOW_POSTGRES_USER}:${MLFLOW_POSTGRES_PASSWORD}@mlflow_db:5432/mlflow --workers 2"
     volumes:
       # Для сохранения моделей и конфигов локально
       - ./mlflow_data:/mlflow
+      - ./mlartifacts:/mlflow/mlartifacts
     networks:
       - mlflow-network
 
