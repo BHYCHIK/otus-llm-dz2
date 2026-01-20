@@ -13,7 +13,10 @@ Score the quality from 1 to 5.
 
 5: Excellent, concise and captures all key information without extras.
 
-Answer in json with only one field with score in markdown. 
+Answer in json with only one field with score in markdown.
+
+Example of bad summary:
+of EV charging stations in the US East Coast. for a 30-minute block..... of the current state is the same as the current number of minutes (H) in the future. based on a simple linear regression model. to predict the exact number of available ports within a certain amount of minutes from the current time..........::,,, 
 
 Examples of answer:
 ```json
